@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduEdu - Ta'lim va Milliy Sertifikat Platformasi</title>
+    <title>Ta'limPlus - Milliy sertifikatga tayyorgarlik platformasi</title>
+    <meta name="description" content="Ta'limPlus: matematika, fizika, ona tili va tarix fanlaridan milliy sertifikatga tayyorgarlik platformasi.">
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -18,7 +19,7 @@
          ========================================================================== -->
     <div id="welcome-curtain">
         <div class="welcome-card">
-            <h1>EduEdu-ga Xush Kelibsiz</h1>
+            <h1>Ta'limPlus dasturiga Xush Kelibsiz</h1>
             <p>Milliy sertifikat va fanlar bo'yicha tayyorgarlik platformasi. Davom etish uchun emailingizni kiriting.</p>
             
             <form id="login-form">
@@ -41,16 +42,13 @@
         <header>
             <a href="#" class="brand-logo">
                 <i class="fa-solid fa-graduation-cap"></i>
-                <span>EduPlatform</span>
+                <span>Ta'limPlus</span>
             </a>
             
             <div class="user-profile">
                 <div class="user-email-badge">
                     <i class="fa-solid fa-user-check"></i> <span id="display-user-email">mehmon@mail.com</span>
                 </div>
-                <button class="btn-admin" id="open-admin-btn">
-                    <i class="fa-solid fa-plus"></i> Test Qo'shish
-                </button>
             </div>
         </header>
 
@@ -194,62 +192,6 @@
         </div>
     </div>
 
-    <!-- ==========================================================================
-         ADMIN MODAL: QUESTION ADDITION (Test Qo'shish Formasi)
-         ========================================================================== -->
-    <div class="modal-overlay" id="admin-modal">
-        <div class="modal-container">
-            <div class="modal-header">
-                <h3>Yangi Test / Savol Qo'shish</h3>
-                <button class="close-modal" id="close-modal-btn">&times;</button>
-            </div>
-            
-            <form id="add-question-form">
-                <div class="input-group">
-                    <label>Qaysi Fanga?</label>
-                    <select id="modal-subject-select" style="width: 100%; padding: 0.85rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: var(--radius-md); color: white;">
-                        <option value="matematika">Matematika</option>
-                        <option value="fizika">Fizika</option>
-                        <option value="ona-tili">Ona Tili va Adabiyot</option>
-                        <option value="tarix">O'zbekiston Tarixi</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <label>Savol Matni</label>
-                    <input type="text" id="modal-q-text" placeholder="Masalan: 2+2=?" required>
-                </div>
-
-                <div class="input-group">
-                    <label>A variant</label>
-                    <input type="text" id="modal-opt-a" placeholder="Variant A" required>
-                </div>
-
-                <div class="input-group">
-                    <label>B variant</label>
-                    <input type="text" id="modal-opt-b" placeholder="Variant B" required>
-                </div>
-
-                <div class="input-group">
-                    <label>C variant</label>
-                    <input type="text" id="modal-opt-c" placeholder="Variant C" required>
-                </div>
-
-                <div class="input-group">
-                    <label>To'g'ri Variant Indeksi</label>
-                    <select id="modal-correct-idx" style="width: 100%; padding: 0.85rem; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border-color); border-radius: var(--radius-md); color: white;">
-                        <option value="0">A variant</option>
-                        <option value="1">B variant</option>
-                        <option value="2">C variant</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="btn-submit">Saqlash va Qo'shish</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Custom JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
