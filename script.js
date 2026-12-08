@@ -1125,77 +1125,76 @@ window.checkOpen = function(qIndex) {
 window.finishExam = function() {
     const list = state.questions[state.activeSubject] || [];
     state.examFinished = true;
+    stopTestTimer();
+
+    const elapsedText = formatDurationText(state.timerSeconds);
+    const currentTestId = state.testIds[state.activeSubject] || 'test_01';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    let mcqChars = '';
+    let matchChars = '';
+    let openChars = '';
     let totalQuestions = getTotalQuestionCount(list);
     let score = 0;
-    let wrongCount = 0;
 
     list.forEach((q, qIndex) => {
         const qType = q.type || 'mcq';
-        const solEl = document.getElementById(`solution-${qIndex}`);
-
         if (qType === 'mcq') {
             const box = document.getElementById(`qbox-${qIndex}`);
-            const allOptions = box.querySelectorAll('.option-item');
-            allOptions.forEach(opt => opt.style.pointerEvents = 'none');
-            const chosen = state.userMcqAnswers[qIndex];
-
-            if (chosen === q.correct) {
-                score++;
-                allOptions[chosen].classList.remove('selected');
-                allOptions[chosen].classList.add('correct');
-                allOptions[chosen].querySelector('i').className = 'fa-solid fa-circle-check';
-            } else {
-                wrongCount++;
-                if (chosen !== undefined && allOptions[chosen]) {
-                    allOptions[chosen].classList.remove('selected');
-                    allOptions[chosen].classList.add('wrong');
-                    allOptions[chosen].querySelector('i').className = 'fa-solid fa-circle-xmark';
-                }
-                if (allOptions[q.correct]) {
-                    allOptions[q.correct].classList.add('correct');
-                }
-                if (solEl) solEl.classList.add('visible');
+            if (box) {
+                box.querySelectorAll('.option-item').forEach(opt => opt.style.pointerEvents = 'none');
             }
+            const chosen = state.userMcqAnswers[qIndex];
+            mcqChars += (chosen !== undefined && letters[chosen]) ? letters[chosen] : '-';
+            if (chosen === q.correct) score++;
         } else if (qType === 'matching') {
-            const c = window.checkMatching(qIndex);
-            score += c;
-            wrongCount += (q.items.length - c);
+            q.items.forEach((item, idx) => {
+                const el = document.getElementById(`match-${qIndex}-${idx}`);
+                const val = el ? el.value : '';
+                if (el) el.disabled = true;
+                matchChars += val ? val : '-';
+                if (val === item.answer) score++;
+            });
         } else if (qType === 'open') {
-            const c = window.checkOpen(qIndex);
-            score += c;
-            if (c === 0) wrongCount++;
+            let allOk = true;
+            q.parts.forEach((part, pIdx) => {
+                const inp = document.getElementById(`open-input-${qIndex}-${pIdx}`);
+                const userVal = normalizeAns(inp ? inp.value : '');
+                const expected = normalizeAns(part.answer);
+                if (inp) inp.disabled = true;
+                if (userVal !== expected) allOk = false;
+            });
+            openChars += allOk ? '1' : '0';
+            if (allOk) score++;
         }
     });
 
-    stopTestTimer();
-    const elapsedText = formatDurationText(state.timerSeconds);
-    const currentTestId = state.testIds[state.activeSubject] || 'test_01';
-    const tgUrl = `https://t.me/${state.TELEGRAM_BOT_USERNAME}?start=${currentTestId}`;
+    // Build compact <=64 char payload for Telegram ?start=
+    const prefix = currentTestId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6);
+    let payload = currentTestId;
+    if (currentTestId === 'mat_01' && mcqChars.length === 32 && matchChars.length === 3 && openChars.length === 10) {
+        payload = `mat01_${mcqChars}${matchChars}_${openChars}`; // 52 chars (<= 64)
+    } else if (mcqChars.length > 0 && (prefix.length + 1 + mcqChars.length) <= 64) {
+        payload = `${prefix}_${mcqChars}`;
+    }
+
+    const tgUrl = `https://t.me/${state.TELEGRAM_BOT_USERNAME}?start=${payload}`;
     const pct = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
     const resKey = `${state.activeSubject}_${currentTestId}`;
     state.groupResults[resKey] = { score, total: totalQuestions, pct };
     localStorage.setItem('talimplus_group_results', JSON.stringify(state.groupResults));
-    const activeGroupBtn = document.querySelector('.test-group-btn.active');
-    if (activeGroupBtn) {
-        let badge = activeGroupBtn.querySelector('.group-score-tag');
-        if (!badge) {
-            badge = document.createElement('span');
-            badge.className = 'group-score-tag';
-            activeGroupBtn.appendChild(badge);
-        }
-        badge.textContent = `✓ ${pct}%`;
-    }
+
     const summaryEl = document.getElementById('exam-result-summary');
     summaryEl.className = 'exam-result-summary';
     summaryEl.innerHTML = `
-        <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: 0.35rem;">
-            Natija: ${score} / ${totalQuestions} (${pct}%)
+        <div style="font-size: 1.1rem; font-weight: 800; margin-bottom: 0.35rem;">
+            ✅ Test yakunlandi!
         </div>
-        <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.35rem;">
+        <div style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem;">
             Sarflangan vaqt: <strong style="color: #38bdf8;">${elapsedText}</strong> | Test raqami: <strong>#${currentTestId}</strong>
         </div>
         <div style="color: var(--text-muted); font-size: 0.85rem;">
-            To'g'ri: ${score} ta | Noto'g'ri / belgilanmagan: ${wrongCount} ta
+            Javoblaringiz tayyor! Necha foiz to'g'ri ishlaganingizni, xato savollarni va yechimlarni ko'rish uchun Telegram botga o'ting:
         </div>
         <a href="${tgUrl}" target="_blank" rel="noopener" class="btn-telegram-solutions">
             <i class="fa-brands fa-telegram"></i> Javob va yechimlarni ko'rish
@@ -1410,12 +1409,41 @@ if (btnPublishTest) {
         const subject = document.getElementById('admin-test-subject').value;
         const title = (document.getElementById('admin-test-title').value || 'Yangi test').trim();
 
-        if (!serverUrl || !adminCode) {
-            alert("Render Server URL va Admin kodini kiriting!");
+        if (!adminCode) {
+            alert("Admin kodini kiriting (standart: talimplus2026)!");
             return;
         }
         if (stagedQuestions.length === 0) {
             alert("Avval kamida 1 ta savolni ro'yxatga qo'shing!");
+            return;
+        }
+
+        if (!serverUrl) {
+            if (adminCode !== 'talimplus2026') {
+                adminPublishStatus.innerHTML = '<div class="feedback-badge err">Admin kodi noto\'g\'ri!</div>';
+                return;
+            }
+            ensureTestGroups();
+            const nextNum = state.testGroups[subject].length + 1;
+            const localId = `T${Math.floor(100000 + Math.random() * 900000)}`;
+            const localEntry = { test_id: localId, subject, title, questions: [...stagedQuestions] };
+            const savedLocal = JSON.parse(localStorage.getItem('talimplus_local_tests') || '[]');
+            savedLocal.push(localEntry);
+            localStorage.setItem('talimplus_local_tests', JSON.stringify(savedLocal));
+
+            state.testGroups[subject].push({
+                label: `${nextNum}-test`,
+                test_id: localId,
+                questions: localEntry.questions
+            });
+            state.activeGroupIndex[subject] = state.testGroups[subject].length - 1;
+            stagedQuestions = [];
+            stagedCountEl.textContent = '0';
+            stagedPreviewEl.innerHTML = '';
+            adminPublishStatus.innerHTML = `<div class="feedback-badge ok">✅ Saytga ${nextNum}-test sifatida qo'shildi! Raqami: <strong>#${localId}</strong></div>`;
+            if (state.activeSubject === subject && state.activeTab === 'testlar') {
+                renderQuestions();
+            }
             return;
         }
 
@@ -1493,4 +1521,23 @@ async function loadRemoteSiteTests() {
     }
 }
 
+
+function loadLocalSiteTests() {
+    ensureTestGroups();
+    const localTests = JSON.parse(localStorage.getItem('talimplus_local_tests') || '[]');
+    localTests.forEach(t => {
+        if (t.subject && Array.isArray(t.questions) && t.questions.length > 0) {
+            const exists = state.testGroups[t.subject].some(g => g.test_id === t.test_id);
+            if (!exists) {
+                const nextNum = state.testGroups[t.subject].length + 1;
+                state.testGroups[t.subject].push({
+                    label: `${nextNum}-test`,
+                    test_id: t.test_id,
+                    questions: t.questions
+                });
+            }
+        }
+    });
+}
+loadLocalSiteTests();
 loadRemoteSiteTests();
