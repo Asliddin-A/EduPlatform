@@ -4,6 +4,8 @@ const state = {
     activeSubject: 'matematika',
     activeTab: 'sertifikat',
     TELEGRAM_BOT_USERNAME: 'talimplus_test_bot',
+    activeGroupIndex: { 'matematika': 0, 'fizika': 0, 'ona-tili': 0, 'tarix': 0 },
+    testGroups: {},
     testIds: {
         'matematika': 'mat_01',
         'fizika': 'fiz_01',
@@ -772,6 +774,16 @@ function updateTabPanels() {
 function updateSubjectView() {
     const subjectName = getSubjectName(state.activeSubject);
     document.getElementById('subject-title-cert').textContent = `${subjectName} - Milliy Sertifikat`;
+    const descEl = document.getElementById('exam-format-desc');
+    if (descEl) {
+        const formatDescs = {
+            'matematika': "1–32 yopiq (A–D), 33–35 moslashtirish (A–F) va 36–45 ochiq (a, b) topshiriqlar. Jami 45 ta savol (A+ dan C gacha daraja).",
+            'fizika': "Fizikadan Milliy sertifikat testlari: 1–35 yopiq va moslashtirish, 36–45 yozma topshiriqlar. Jami 45 ta savol (A+ dan C gacha daraja).",
+            'ona-tili': "Ona tili va adabiyotdan Milliy sertifikat: o'qish savodxonligi, grammatika, testlar va esse. A+ dan C gacha daraja.",
+            'tarix': "O'zbekiston va jahon tarixidan Milliy sertifikat testlari: xronologiya, manba tahlili va ochiq topshiriqlar (A+ dan C gacha daraja)."
+        };
+        descEl.textContent = formatDescs[state.activeSubject] || formatDescs['matematika'];
+    }
     if (state.activeTab === 'testlar') {
         renderQuestions();
     }
@@ -832,9 +844,37 @@ function stopTestTimer() {
     }
 }
 
+
+function ensureTestGroups() {
+    Object.keys(state.questions).forEach(subj => {
+        if (!state.testGroups[subj] || state.testGroups[subj].length === 0) {
+            state.testGroups[subj] = [{
+                label: '1-test',
+                test_id: state.testIds[subj] || `${subj.slice(0,3)}_01`,
+                questions: state.questions[subj] || []
+            }];
+        }
+    });
+}
+
+window.selectTestGroup = function(idx) {
+    state.activeGroupIndex[state.activeSubject] = idx;
+    state.examFinished = false;
+    state.userMcqAnswers = {};
+    renderQuestions();
+};
+
 // --- 5. RENDER TEST QUESTIONS ---
 function renderQuestions() {
-    const list = state.questions[state.activeSubject] || [];
+    ensureTestGroups();
+    const groups = state.testGroups[state.activeSubject] || [];
+    let gIdx = state.activeGroupIndex[state.activeSubject] || 0;
+    if (gIdx >= groups.length) gIdx = 0;
+    const activeGroup = groups[gIdx] || { label: '1-test', test_id: 'mat_01', questions: [] };
+    const list = activeGroup.questions || [];
+    state.questions[state.activeSubject] = list;
+    state.testIds[state.activeSubject] = activeGroup.test_id;
+
     const totalCount = getTotalQuestionCount(list);
     questionCounter.textContent = `${totalCount} ta savol`;
 
@@ -845,8 +885,18 @@ function renderQuestions() {
 
     const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
     startTestTimer();
-    const currentTestId = state.testIds[state.activeSubject] || 'test_01';
-    let html = `
+    const currentTestId = activeGroup.test_id || state.testIds[state.activeSubject] || 'test_01';
+    const groupsHtml = `
+        <div class="test-groups-bar">
+            ${groups.map((grp, i) => `
+                <button type="button" class="test-group-btn ${i === gIdx ? 'active' : ''}" onclick="selectTestGroup(${i})">
+                    <span>${grp.label}</span>
+                    <span class="group-id-tag">#${grp.test_id}</span>
+                </button>
+            `).join('')}
+        </div>
+    `;
+    let html = groupsHtml + `
         <div class="test-controls-bar">
             <div>
                 <strong style="font-size: 0.92rem;">Ishlash rejimi:</strong>
@@ -1370,9 +1420,14 @@ if (btnPublishTest) {
             }
 
             const created = data.test;
-            if (!state.questions[subject]) state.questions[subject] = [];
-            state.questions[subject] = created.questions;
-            state.testIds[subject] = created.test_id;
+            ensureTestGroups();
+            const nextNum = state.testGroups[subject].length + 1;
+            state.testGroups[subject].push({
+                label: `${nextNum}-test`,
+                test_id: created.test_id,
+                questions: created.questions
+            });
+            state.activeGroupIndex[subject] = state.testGroups[subject].length - 1;
 
             stagedQuestions = [];
             stagedCountEl.textContent = '0';
@@ -1396,10 +1451,18 @@ async function loadRemoteSiteTests() {
         if (!res.ok) return;
         const data = await res.json();
         const tests = data.tests || [];
+        ensureTestGroups();
         tests.forEach(t => {
             if (t.subject && Array.isArray(t.questions) && t.questions.length > 0) {
-                state.questions[t.subject] = t.questions;
-                state.testIds[t.subject] = t.test_id;
+                const exists = state.testGroups[t.subject].some(g => g.test_id === t.test_id);
+                if (!exists) {
+                    const nextNum = state.testGroups[t.subject].length + 1;
+                    state.testGroups[t.subject].push({
+                        label: `${nextNum}-test`,
+                        test_id: t.test_id,
+                        questions: t.questions
+                    });
+                }
             }
         });
         if (state.activeTab === 'testlar') {
