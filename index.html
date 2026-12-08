@@ -49,6 +49,9 @@
                 <div class="user-email-badge">
                     <i class="fa-solid fa-user-check"></i> <span id="display-user-email">mehmon@mail.com</span>
                 </div>
+                <button class="btn-admin" id="open-site-admin-btn">
+                    <i class="fa-solid fa-shield-halved"></i> Admin
+                </button>
             </div>
         </header>
 
@@ -132,9 +135,10 @@
                         </p>
 
                         <div class="card-grid">
-                            <div class="info-card">
+                            <div class="info-card clickable-card" id="exam-format-card">
                                 <h3><i class="fa-solid fa-star" style="color: #f59e0b;"></i> Imtihon Formati</h3>
-                                <p>Milliy sertifikat testlari B2 va C1 darajasiga moslashtirilgan. Umumiy 45 ta savol topshiriladi.</p>
+                                <p id="exam-format-desc">1–32 yopiq (A–D), 33–35 moslashtirish (A–F) va 36–45 ochiq (a, b) topshiriqlar. Jami 45 ta savol (A+ dan C gacha daraja).</p>
+                                <span class="card-action-hint">Ochish: Onlayn test yoki PDF <i class="fa-solid fa-arrow-right"></i></span>
                             </div>
                             <div class="info-card">
                                 <h3><i class="fa-solid fa-clock" style="color: #06b6d4;"></i> Vaqt Mezonlari</h3>
@@ -189,6 +193,109 @@
 
             </div>
 
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         FORMAT CHOICE MODAL: Onlayn Test yoki PDF Tanlash
+         ========================================================================== -->
+    <div class="modal-overlay" id="format-choice-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="format-modal-title">Testni Ochish Usulini Tanlang</h3>
+                <button class="close-modal" id="close-format-modal-btn">&times;</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
+                Tanlangan fan bo'yicha testlarni to'g'ridan-to'g'ri saytda onlayn ishlashingiz yoki PDF ko'rinishida ochib yuklab olishingiz mumkin.
+            </p>
+            <div class="format-choice-grid">
+                <button type="button" class="format-choice-btn" id="btn-open-online-test">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <div>
+                        <strong>Oddiy (Onlayn test)</strong>
+                        <span>Saytning o'zida interaktiv yechish</span>
+                    </div>
+                </button>
+                <button type="button" class="format-choice-btn" id="btn-open-pdf-test">
+                    <i class="fa-solid fa-file-pdf" style="color: #ef4444;"></i>
+                    <div>
+                        <strong>PDF ko'rinishida</strong>
+                        <span>Chop etish yoki PDF qilib saqlash</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+         SITE ADMIN MODAL: Saytda test joylash va Telegramga raqam yuborish
+         ========================================================================== -->
+    <div class="modal-overlay" id="site-admin-modal">
+        <div class="modal-container" style="max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-shield-halved" style="color: var(--accent-primary);"></i> Sayt Admin Paneli</h3>
+                <button class="close-modal" id="close-site-admin-btn">&times;</button>
+            </div>
+
+            <div class="input-group">
+                <label>Render Server URL (bot.py manzili)</label>
+                <input type="url" id="admin-server-url" placeholder="https://devlab-bot.onrender.com">
+            </div>
+
+            <div class="input-group">
+                <label>Admin Kodi (botda /site_code dan oling)</label>
+                <input type="password" id="admin-secret-code" placeholder="talimplus2026">
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="input-group">
+                    <label>Fan</label>
+                    <select id="admin-test-subject" class="admin-select">
+                        <option value="matematika">Matematika</option>
+                        <option value="fizika">Fizika</option>
+                        <option value="ona-tili">Ona Tili</option>
+                        <option value="tarix">Tarix</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Test nomi</label>
+                    <input type="text" id="admin-test-title" placeholder="2-variant (Milliy sertifikat)">
+                </div>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 0.25rem;">
+                <div class="input-group">
+                    <label>Savol matni</label>
+                    <input type="text" id="admin-q-text" placeholder="Masalan: 2x + 4 = 10 bo'lsa, x = ?">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+                    <div class="input-group"><label>A)</label><input type="text" id="admin-opt-0" placeholder="Variant A"></div>
+                    <div class="input-group"><label>B)</label><input type="text" id="admin-opt-1" placeholder="Variant B"></div>
+                    <div class="input-group"><label>C)</label><input type="text" id="admin-opt-2" placeholder="Variant C"></div>
+                    <div class="input-group"><label>D)</label><input type="text" id="admin-opt-3" placeholder="Variant D"></div>
+                </div>
+                <div class="input-group">
+                    <label>To'g'ri javob</label>
+                    <select id="admin-correct-opt" class="admin-select">
+                        <option value="0">A variant</option>
+                        <option value="1">B variant</option>
+                        <option value="2">C variant</option>
+                        <option value="3">D variant</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-check-inline" id="btn-stage-question" style="width: 100%; margin-top: 0;">
+                    <i class="fa-solid fa-plus"></i> Savolni ro'yxatga qo'shish (<span id="staged-count">0</span> ta)
+                </button>
+            </div>
+
+            <div id="staged-questions-preview" style="margin: 0.75rem 0; font-size: 0.85rem; color: var(--text-muted);"></div>
+
+            <button type="button" class="btn-submit" id="btn-publish-test" style="margin-top: 0.5rem;">
+                <i class="fa-solid fa-cloud-arrow-up"></i> Saytga joylash (Test raqami olish)
+            </button>
+            <div id="admin-publish-status" style="margin-top: 0.75rem;"></div>
         </div>
     </div>
 
