@@ -6,6 +6,7 @@ const state = {
     TELEGRAM_BOT_USERNAME: 'talimplus_test_bot',
     activeGroupIndex: { 'matematika': 0, 'fizika': 0, 'ona-tili': 0, 'tarix': 0 },
     testGroups: {},
+    groupResults: JSON.parse(localStorage.getItem('talimplus_group_results') || '{}'),
     testIds: {
         'matematika': 'mat_01',
         'fizika': 'fiz_01',
@@ -888,12 +889,18 @@ function renderQuestions() {
     const currentTestId = activeGroup.test_id || state.testIds[state.activeSubject] || 'test_01';
     const groupsHtml = `
         <div class="test-groups-bar">
-            ${groups.map((grp, i) => `
+            ${groups.map((grp, i) => {
+                const resKey = `${state.activeSubject}_${grp.test_id}`;
+                const savedRes = state.groupResults[resKey];
+                const scoreBadge = savedRes ? `<span class="group-score-tag">✓ ${savedRes.pct}%</span>` : '';
+                return `
                 <button type="button" class="test-group-btn ${i === gIdx ? 'active' : ''}" onclick="selectTestGroup(${i})">
                     <span>${grp.label}</span>
                     <span class="group-id-tag">#${grp.test_id}</span>
+                    ${scoreBadge}
                 </button>
-            `).join('')}
+                `;
+            }).join('')}
         </div>
     `;
     let html = groupsHtml + `
@@ -1165,6 +1172,19 @@ window.finishExam = function() {
     const currentTestId = state.testIds[state.activeSubject] || 'test_01';
     const tgUrl = `https://t.me/${state.TELEGRAM_BOT_USERNAME}?start=${currentTestId}`;
     const pct = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+    const resKey = `${state.activeSubject}_${currentTestId}`;
+    state.groupResults[resKey] = { score, total: totalQuestions, pct };
+    localStorage.setItem('talimplus_group_results', JSON.stringify(state.groupResults));
+    const activeGroupBtn = document.querySelector('.test-group-btn.active');
+    if (activeGroupBtn) {
+        let badge = activeGroupBtn.querySelector('.group-score-tag');
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'group-score-tag';
+            activeGroupBtn.appendChild(badge);
+        }
+        badge.textContent = `✓ ${pct}%`;
+    }
     const summaryEl = document.getElementById('exam-result-summary');
     summaryEl.className = 'exam-result-summary';
     summaryEl.innerHTML = `
