@@ -895,3 +895,45 @@ header {
     color: white;
     outline: none;
 }
+
+/* --- Test Groups Bar (1-test, 2-test, ...) --- */
+.test-groups-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.1rem;
+}
+
+.test-group-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.05rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.test-group-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-main);
+}
+
+.test-group-btn.active {
+    background: rgba(99, 102, 241, 0.22);
+    border-color: var(--accent-primary);
+    color: white;
+}
+
+.test-group-btn .group-id-tag {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    background: rgba(6, 182, 212, 0.15);
+    color: #38bdf8;
+}
