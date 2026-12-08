@@ -502,3 +502,396 @@ header {
         white-space: nowrap;
     }
 }
+
+/* --- Milliy Sertifikat Sections, Diagrams & Open-Ended Questions --- */
+.test-section-banner {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(6, 182, 212, 0.1));
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-primary);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin: 1.75rem 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.test-section-banner h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.test-section-banner span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.question-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.question-header-row .question-title {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.diagram-box {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin: 0.75rem 0 1.25rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.diagram-box svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.matching-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.matching-options-list {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+}
+
+.matching-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0.9rem;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 0.65rem;
+}
+
+.matching-row select {
+    padding: 0.45rem 0.75rem;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.open-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 0.75rem;
+}
+
+.open-part-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+}
+
+.open-part-row label {
+    font-size: 0.92rem;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.open-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.open-input-wrap input {
+    flex: 1;
+    padding: 0.6rem 0.85rem;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.open-input-wrap input:focus {
+    border-color: var(--accent-primary);
+}
+
+.btn-check-inline {
+    margin-top: 0.85rem;
+    padding: 0.55rem 1.15rem;
+    background: var(--accent-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-check-inline:hover {
+    background: var(--accent-hover);
+}
+
+.feedback-badge {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+}
+
+.feedback-badge.ok {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+}
+
+.feedback-badge.err {
+    background: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid #ef4444;
+}
+
+@media (max-width: 768px) {
+    .matching-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Clickable Exam Format Card & Choice Modal --- */
+.clickable-card {
+    cursor: pointer;
+    position: relative;
+}
+
+.clickable-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.25);
+}
+
+.card-action-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-secondary);
+}
+
+.format-choice-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.format-choice-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.1rem 1.25rem;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.format-choice-btn i {
+    font-size: 1.6rem;
+    color: var(--accent-primary);
+    width: 32px;
+    text-align: center;
+}
+
+.format-choice-btn strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.format-choice-btn span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.format-choice-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+}
+
+/* --- Mode Toggle, Exam Summary & Solution Box --- */
+.test-controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.mode-switch {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.mode-btn {
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: rgba(15, 23, 42, 0.6);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.mode-btn.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: white;
+}
+
+.solution-box {
+    margin-top: 0.9rem;
+    padding: 0.85rem 1rem;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-left: 4px solid var(--accent-secondary);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+    display: none;
+}
+
+.solution-box.visible {
+    display: block;
+}
+
+.solution-box strong {
+    color: var(--accent-secondary);
+}
+
+.exam-footer-bar {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.btn-finish-exam {
+    padding: 0.85rem 2rem;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-finish-exam:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.45);
+}
+
+.exam-result-summary {
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+/* --- Timer & Telegram Result Button --- */
+.timer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.85rem;
+    background: rgba(6, 182, 212, 0.15);
+    border: 1px solid rgba(6, 182, 212, 0.4);
+    border-radius: 20px;
+    color: #38bdf8;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.btn-telegram-solutions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0.85rem 1.75rem;
+    background: linear-gradient(135deg, #229ED9, #1b86ba);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 0.98rem;
+    transition: var(--transition-fast);
+    box-shadow: 0 8px 18px -4px rgba(34, 158, 217, 0.45);
+}
+
+.btn-telegram-solutions:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -4px rgba(34, 158, 217, 0.6);
+}
+
+.admin-select {
+    width: 100%;
+    padding: 0.85rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: white;
+    outline: none;
+}
