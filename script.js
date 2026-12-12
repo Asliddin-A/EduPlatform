@@ -1228,13 +1228,14 @@ window.finishExam = function() {
         }
     });
 
-    // Build compact <=64 char payload for Telegram ?start=
-    const prefix = currentTestId.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6);
+    // Telegram ?start= uchun qisqa (<=64 belgi) javoblar va sarflangan vaqt
+    const timeTag = `_t${state.timerSeconds}`;
     let payload = currentTestId;
     if (currentTestId === 'mat_01' && mcqChars.length === 32 && matchChars.length === 3 && openChars.length === 10) {
-        payload = `mat01_${mcqChars}${matchChars}_${openChars}`; // 52 chars (<= 64)
-    } else if (mcqChars.length > 0 && (prefix.length + 1 + mcqChars.length) <= 64) {
-        payload = `${prefix}_${mcqChars}`;
+        payload = `mat01_${mcqChars}${matchChars}_${openChars}${timeTag}`;
+    } else {
+        const compact = `${currentTestId.replace(/[^a-zA-Z0-9]/g, '')}_${mcqChars}${timeTag}`;
+        if (mcqChars.length > 0 && compact.length <= 64) payload = compact;
     }
 
     const tgUrl = `https://t.me/${state.TELEGRAM_BOT_USERNAME}?start=${payload}`;
@@ -1437,6 +1438,13 @@ if (adminServerUrlInput) {
     const savedUrl = localStorage.getItem('talimplus_server_url') || '';
     if (savedUrl) adminServerUrlInput.value = savedUrl;
 }
+
+// Admin tugmasi oddiy foydalanuvchilarga ko'rinmaydi: sayt manzili oxiriga #admin yozilsa chiqadi
+function toggleSiteAdminButton() {
+    if (openSiteAdminBtn) openSiteAdminBtn.style.display = location.hash === '#admin' ? '' : 'none';
+}
+window.addEventListener('hashchange', toggleSiteAdminButton);
+toggleSiteAdminButton();
 
 if (openSiteAdminBtn && siteAdminModal) {
     openSiteAdminBtn.addEventListener('click', () => siteAdminModal.classList.add('active'));
