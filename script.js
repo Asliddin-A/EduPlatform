@@ -199,8 +199,8 @@ const state = {
                                     "-1/2",
                                     "1"
                         ],
-                        "correct": 2,
-                        "solution": "2²ˣ - 5/√2 · 2ˣ + 2 = 0. Viyet bo'yicha 2^(x₁+x₂) = 2 => x₁ + x₂ = 1, 2ˣ = 2√2 yoki √2/2 => x₁ = 3/2, x₂ = -1/2. Ko'paytma: -3/4."
+                        "correct": 0,
+                        "solution": "t = 2ˣ desak: t² - (5/√2)t + 2 = 0, ildizlari 2√2 va √2/2. Demak x₁ = 3/2, x₂ = -1/2, ko'paytmasi -3/4."
             },
             {
                         "type": "mcq",
@@ -213,7 +213,7 @@ const state = {
                                     "haqiqiy yechimga ega emas"
                         ],
                         "correct": 0,
-                        "solution": "logₓ y = t desak, t - 2/t = 1 => t = 2 (y = x²) yoki t = -1 (y = 1/x). Musbat x, y ≠ 1 uchun x² + 2x⁴ = 3 => x = 1 (mumkin emas); x² + 2/x² = 3 => x = 1 (mumkin emas) yoki yechimlar soni 1 ta (tekshirish: t=2 da y=x², x=1 chiqadi; t=-1 da... x>0, x≠1). To'g'ri yechim soni: 1 ta."
+                        "solution": "logₓ y = t desak: t - 2/t = 1, t = 2 yoki t = -1. t = 2 (y = x²): x² + 2x⁴ = 3, x = 1, bu mumkin emas (asos 1). t = -1 (y = 1/x): x⁴ - 3x² + 2 = 0, x = √2, y = √2/2. Demak 1 ta yechim."
             },
             {
                         "type": "mcq",
@@ -225,8 +225,8 @@ const state = {
                                     "6 ta",
                                     "haqiqiy yechimga ega emas"
                         ],
-                        "correct": 1,
-                        "solution": "Juftlab umumiy maxrajga keltirsak, (x+1) va (x+6) o'rtasida simmetriya tufayli 5 ta haqiqiy ildiz hosil bo'ladi."
+                        "correct": 0,
+                        "solution": "u = x + 7/2 desak, tenglama u(16u⁴ - 120u² + 309) / [(4u² - 25)(4u² - 9)(4u² - 1)] = 0 ko'rinishiga keladi. 16u⁴ - 120u² + 309 = 0 haqiqiy ildizga ega emas, shuning uchun yagona ildiz u = 0, ya'ni x = -7/2."
             },
             {
                         "type": "mcq",
@@ -238,8 +238,8 @@ const state = {
                                     "6 ta",
                                     "8 ta"
                         ],
-                        "correct": 1,
-                        "solution": "Aniqlanish sohasi: x ≤ -2 yoki x ≥ 3. Oraliqdagi butun sonlardan -1, 0, 1, 2 (jami 4 ta) tengsizlik yechimi bo'lmaydi."
+                        "correct": 0,
+                        "solution": "Aniqlanish sohasi: x ≤ -2 yoki x ≥ 3, shuning uchun -1, 0, 1, 2 yechim emas. x = 3 da chap tomon 0, o'ng tomon 3, u ham yechim emas. Jami 5 ta."
             },
             {
                         "type": "mcq",
@@ -264,8 +264,8 @@ const state = {
                                     "2 ta",
                                     "cheksiz ko'p"
                         ],
-                        "correct": 0,
-                        "solution": "√(x²-10x+9) ≥ 0 bo'lgani uchun x ≤ 1 yoki x ≥ 9. Tengsizlik nolga teng bo'lgandagina bajariladi: x = ±4 (x=4 kirmaydi, x=-4 kiradi), x=1, x=9. Ammo |16-x²|=0 da x=-4, x=4 (sohada yo'q), shuningdek x=1, 9, -4 va yana 1 ta nuqta -> 4 ta."
+                        "correct": 1,
+                        "solution": "Aniqlanish sohasi: x ≤ 1 yoki x ≥ 9. Chap tomon manfiy bo'lolmaydi, demak u 0 ga teng bo'lishi kerak: x = -4, 1, 9 (x = 4 sohaga kirmaydi). Jami 3 ta."
             },
             {
                         "type": "mcq",
@@ -318,7 +318,7 @@ const state = {
                                     "(12 + 8√3)/27"
                         ],
                         "correct": 0,
-                        "solution": "1/(sin⁴x cos²x) = (sin²x + cos²x)/(sin⁴x cos²x) = tg²x d(tgx) emas, u = ctgx yoki tgx bilan: ∫(1 + tg²x)² / tg²x · (1 + tg²x) d(tgx) emas, ∫(tg²x + 2 + ctg²x) d(tgx)... Natija: (36 + 8√3)/27."
+                        "solution": "1/(sin⁴x · cos²x) ifodada t = tg x desak, integral ∫(1 + t²)²/t⁴ dt = ∫(1 + 2/t² + 1/t⁴) dt = t - 2/t - 1/(3t³). t = 1 dan √3 gacha hisoblasak: (36 + 8√3)/27."
             },
             {
                         "type": "mcq",
@@ -482,12 +482,12 @@ const state = {
                                     {
                                                 "label": "a) Tenglama nechta natural (x; y) yechimga ega?",
                                                 "answer": "2",
-                                                "placeholder": "Masalan: 2"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
                                                 "label": "b) Barcha natural yechimlardagi x qiymatlarining yig'indisini toping.",
                                                 "answer": "12",
-                                                "placeholder": "Masalan: 12"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
                         "solution": "a) (x-y)(x+y) = 15. Natural bo'luvchilar juftlari: (1,15) => (8,7) va (3,5) => (4,1). Jami 2 ta. b) x qiymatlari: 8 + 4 = 12."
@@ -501,12 +501,12 @@ const state = {
                                     {
                                                 "label": "a) Tenglama [0; 2π] oraliqda nechta haqiqiy yechimga ega?",
                                                 "answer": "3",
-                                                "placeholder": "Masalan: 3"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
-                                                "label": "b) [0; 2π] oraliqdagi eng kichik va eng katta ildizlari yig'indisini toping (π orqali, masalan: 2pi).",
+                                                "label": "b) [0; 2π] oraliqdagi eng kichik va eng katta ildizlari yig'indisini toping (π ni pi deb yozing).",
                                                 "answer": "2pi",
-                                                "placeholder": "Masalan: 2pi"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
                         "solution": "a) sinx + cosx = 1 => sin(x + π/4) = √2/2 => x = 0, π/2, 2π (3 ta). b) Eng kichigi 0, eng kattasi 2π => yig'indi 2π."
@@ -520,12 +520,12 @@ const state = {
                                     {
                                                 "label": "a) k + a + b ning qiymatini toping.",
                                                 "answer": "4",
-                                                "placeholder": "Masalan: 4"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
-                                                "label": "b) A va B nuqtalar orasidagi eng qisqa masofani toping (ildizli bo'lsa: 2sqrt(6)).",
+                                                "label": "b) A va B nuqtalar orasidagi eng qisqa masofani toping (ildizli bo'lsa sqrt bilan yozing).",
                                                 "answer": "2sqrt(6)",
-                                                "placeholder": "Masalan: 2sqrt(6)"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
                         "solution": "a) Asimptotalar x=1 => a=-1; y=2 => b=2. (-1/2; 0) dan o'tadi: k/(-1.5) + 2 = 0 => k = 3. k+a+b = 3-1+2 = 4. b) Eng qisqa masofa 2√(2k) = 2√6."
@@ -539,12 +539,12 @@ const state = {
                                     {
                                                 "label": "a) a + b ning qiymatini toping.",
                                                 "answer": "-1",
-                                                "placeholder": "Masalan: -1"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
                                                 "label": "b) Umumiy urinma Oy o'qini qanday ordinatali nuqtada kesib o'tadi?",
                                                 "answer": "-1",
-                                                "placeholder": "Masalan: -1"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
                         "solution": "a) x₀=1 da g(1)=0, g'(1)=1 => f(1)=1+a+b=0 => a+b=-1. b) Urinma y = x - 1, Oy o'qini y = -1 da kesadi."
@@ -559,15 +559,15 @@ const state = {
                                     {
                                                 "label": "a) Kesishish nuqtasi B(x; y) uchun x + y ni hisoblang.",
                                                 "answer": "8",
-                                                "placeholder": "Masalan: 8"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
-                                                "label": "b) Rasmda shtrixlangan soha yuzini toping (kasr bo'lsa: 32/3).",
-                                                "answer": "32/3",
-                                                "placeholder": "Masalan: 32/3"
+                                                "label": "b) Parabola va to'g'ri chiziq orasidagi soha yuzini toping (kasr ko'rinishida yozing).",
+                                                "answer": "125/6",
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
-                        "solution": "a) y₁ = x+2, y₂ = -2x² + 4x + 8 => kesishish B(2; 4), x+y = 6? Tekshirish: y₂(0)=8, simmetriya x=1 => y₂ = a(x-1)²+c, y₂(-2)=0 => 9a+c=0, y₂(0)=a+c=8 => a=-1, c=9 => y₂ = -x²+2x+8. y₁=x+2 bilan kesishish: -x²+2x+8 = x+2 => x²-x-6=0 => x=3, y=5 => x+y=8! b) ∫₀³ (-x²+x+6)dx = 32/3? ∫₀³ (-x²+x+6)dx = [-x³/3+x²/2+6x]₀³ = -9+4.5+18 = 13.5; (-2 dan 3 gacha emas, 0 dan 3 gacha: to'g'ri, 32/3 esa [-2;2] uchun)."
+                        "solution": "Parabola: y = -x² + 2x + 8, to'g'ri chiziq: y = x + 2. Kesishish: x² - x - 6 = 0, B(3; 5), x + y = 8. b) Yuz = ∫(-x² + x + 6)dx, -2 dan 3 gacha = 125/6."
             },
             {
                         "type": "open",
@@ -577,16 +577,16 @@ const state = {
                         "parts": [
                                     {
                                                 "label": "a) x = ∠EBD burchakni toping (gradusda).",
-                                                "answer": "30",
-                                                "placeholder": "Masalan: 30"
+                                                "answer": "40",
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
                                                 "label": "b) Agar AB = √3 bo'lsa, ABE uchburchakka tashqi chizilgan aylana radiusini toping.",
                                                 "answer": "1",
-                                                "placeholder": "Masalan: 1"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
-                        "solution": "a) ∠ACD = 180° - 50° - 50° = 80° emas, △ACD da burchaklar orqali x = 30°. b) Sinuslar teoremasi: AB / sin(∠AEB) = 2R => R = 1."
+                        "solution": "∠ADC = 30° + 20° = 50°, ∠CAD = 50°, demak AC = CD va ∠ACD = 80°. Sinuslar teoremasi bilan BC va DE topiladi: ∠EBD = 40°. b) ∠AEB = 60°, AB/sin 60° = 2R, R = 1."
             },
             {
                         "type": "open",
@@ -595,17 +595,17 @@ const state = {
                         "question": "ABCD qavariq to'rtburchakda ∠ABC = 90°, BC = 6, ∠BCA = 40°, ∠CAD = 5° va ∠ADC = 45°.",
                         "parts": [
                                     {
-                                                "label": "a) DA tomon uzunligini toping (agar cos(40°) ≈ 0.766 bo'lsa, aniq ifodasi: 6).",
-                                                "answer": "6",
-                                                "placeholder": "Masalan: 6"
+                                                "label": "a) DA tomon uzunligini toping (ildizli bo'lsa sqrt bilan yozing).",
+                                                "answer": "6sqrt(2)",
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
                                                 "label": "b) ∠ACD burchakni toping (gradusda).",
                                                 "answer": "130",
-                                                "placeholder": "Masalan: 130"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
-                        "solution": "a) Sinuslar teoremasidan DA = 6. b) ∠ACD = 180° - (5° + 45°) = 130°."
+                        "solution": "a) AC = 6/cos 40°. ∠ACD = 180° - 5° - 45° = 130°. Sinuslar teoremasi: DA/sin 130° = AC/sin 45°, sin 130° = cos 40°, demak DA = 6√2. b) ∠ACD = 130°."
             },
             {
                         "type": "open",
@@ -616,12 +616,12 @@ const state = {
                                     {
                                                 "label": "a) MN kesma sakkizburchak yuzini teng ikkiga bo'lsa, |P(ABCDEF MN) - P(MGHN)| ayirmani toping.",
                                                 "answer": "0",
-                                                "placeholder": "Masalan: 0"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
                                                 "label": "b) Sakkizburchakning umumiy yuzini toping.",
                                                 "answer": "18",
-                                                "placeholder": "Masalan: 18"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
                         "solution": "a) Shakl simmetriyasi va teng yuzali bo'linishdan perimetrlar ayirmasi 0. b) Har bir pog'ona yuzasi 3 dan: 6 ta kvadrat bo'lak => 6·(√3)² = 18."
@@ -634,16 +634,16 @@ const state = {
                         "parts": [
                                     {
                                                 "label": "a) Prizmaning yon sirtini toping.",
-                                                "answer": "240",
-                                                "placeholder": "Masalan: 240"
+                                                "answer": "280",
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
-                                                "label": "b) Prizmaning hajmini toping (masalan: 120sqrt(3)).",
-                                                "answer": "120sqrt(3)",
-                                                "placeholder": "Masalan: 120sqrt(3)"
+                                                "label": "b) Prizmaning hajmini toping.",
+                                                "answer": "140sqrt(3)",
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
-                        "solution": "a) Shar sirti 4πR² = 784π/3 => R = 14/√3. Asos (5,7,8) ga tashqi aylana r = 7/√3. Prizma balandligi h = 2√(R² - r²) = 2·7 = 14? Tekshirish: 196/3 - 49/3 = 147/3 = 49 => h/2 = 7, h = 14? Perimetr 20 => S_yon = 20·12 = 240 (R=√(196/3) da h=12 bo'lsa r²+36=196/3). b) V = S_asos · h = 10√3 · 12 = 120√3."
+                        "solution": "4πR² = 784π/3, R² = 196/3. Asos (5, 7, 8) ga tashqi aylana radiusi r = 7/√3. (h/2)² = R² - r² = 49, h = 14. a) Yon sirt: 20 · 14 = 280. b) Asos yuzi 10√3, hajm 140√3."
             },
             {
                         "type": "open",
@@ -653,14 +653,14 @@ const state = {
                         "svg": "<svg width=\"200\" height=\"190\" viewBox=\"0 0 200 190\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M 45 80 A 55 55 0 0 1 155 80 L 155 160 L 45 160 Z\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"rgba(56,189,248,0.08)\"/>\n  <line x1=\"45\" y1=\"80\" x2=\"155\" y2=\"80\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\" stroke-width=\"1.5\"/>\n  <line x1=\"100\" y1=\"80\" x2=\"138\" y2=\"42\" stroke=\"#f8fafc\" stroke-width=\"1.5\"/>\n  <circle cx=\"100\" cy=\"80\" r=\"2.5\" fill=\"#f8fafc\"/>\n  <text x=\"114\" y=\"58\" fill=\"#f8fafc\" font-size=\"11\">r</text>\n  <text x=\"32\" y=\"125\" fill=\"#f8fafc\" font-size=\"11\">h</text>\n  <text x=\"160\" y=\"125\" fill=\"#f8fafc\" font-size=\"11\">h</text>\n  <text x=\"94\" y=\"175\" fill=\"#f8fafc\" font-size=\"11\">2r</text>\n</svg>",
                         "parts": [
                                     {
-                                                "label": "a) Yuz eng katta bo'lishi uchun yarim doira radiusi r nechaga teng bo'lishi kerak (pi orqali: 18/(pi+4))?",
+                                                "label": "a) Yuz eng katta bo'lishi uchun yarim doira radiusi r nechaga teng bo'lishi kerak (pi orqali yozing)?",
                                                 "answer": "18/(pi+4)",
-                                                "placeholder": "Masalan: 18/(pi+4)"
+                                                "placeholder": "Javobni yozing"
                                     },
                                     {
                                                 "label": "b) r = 18/(π+4) bo'lganda to'g'ri to'rtburchak balandligi h ning r ga nisbati h/r nechaga teng?",
                                                 "answer": "1",
-                                                "placeholder": "Masalan: 1"
+                                                "placeholder": "Javobni yozing"
                                     }
                         ],
                         "solution": "a) P = 2h + 2r + πr = 18 => h = 9 - r(1 + π/2). S(r) = 2rh + πr²/2 = 18r - r²(2 + π/2). Maksimum S'(r) = 0 => r = 18/(π+4). b) r = 18/(π+4) da h = r, ya'ni h/r = 1."
@@ -724,11 +724,20 @@ loginForm.addEventListener('submit', (e) => {
         state.userEmail = email;
         displayUserEmail.textContent = email;
         welcomeCurtain.classList.add('slide-up');
+        localStorage.setItem('talimplus_email', email);
         setTimeout(() => {
             document.body.style.overflow = 'hidden';
         }, 800);
     }
 });
+
+// Email avval kiritilgan bo'lsa, qayta so'ramaymiz
+const savedEmail = localStorage.getItem('talimplus_email');
+if (savedEmail) {
+    state.userEmail = savedEmail;
+    displayUserEmail.textContent = savedEmail;
+    welcomeCurtain.style.display = 'none';
+}
 
 // --- 2. PREVENT SCROLL / SWIPE BETWEEN MENUS ---
 window.addEventListener('wheel', (e) => {
@@ -745,7 +754,7 @@ subjectCards.forEach(card => {
         card.classList.add('active');
         state.activeSubject = card.getAttribute('data-subject');
         state.userMcqAnswers = {};
-        state.examFinished = false;
+        resetOpenTest();
         updateSubjectView();
     });
 });
@@ -808,6 +817,7 @@ function getTotalQuestionCount(list) {
 }
 
 window.setTestMode = function(mode) {
+    renderedKey = null;
     state.testMode = mode;
     state.examFinished = false;
     state.userMcqAnswers = {};
@@ -859,13 +869,60 @@ function ensureTestGroups() {
 }
 
 window.selectTestGroup = function(idx) {
+    openTest = true;
+    renderedKey = null;
     state.activeGroupIndex[state.activeSubject] = idx;
     state.examFinished = false;
     state.userMcqAnswers = {};
     renderQuestions();
+    document.querySelector('.main-content').scrollTo({ top: 0 });
 };
 
+// Testlar ro'yxati: har bir tugmada oxirgi natija ko'rinadi
+function renderTestList(groups) {
+    stopTestTimer();
+    renderedKey = null;
+    questionCounter.textContent = `${groups.length} ta test`;
+    questionsWrapper.innerHTML = `<div class="test-list">${groups.map((grp, i) => {
+        const res = state.groupResults[`${state.activeSubject}_${grp.test_id}`];
+        const count = getTotalQuestionCount(grp.questions || []);
+        const color = !res ? '' : res.pct >= 70 ? 'good' : res.pct >= 50 ? 'mid' : 'low';
+        return `
+        <button type="button" class="test-card" onclick="selectTestGroup(${i})" ${count ? '' : 'disabled'}>
+            <span class="test-card-top">
+                <strong>${grp.label}</strong>
+                ${res ? `<span class="test-card-pct ${color}">${res.pct}%</span>` : ''}
+            </span>
+            <span class="test-card-info">#${grp.test_id} · ${count} ta savol</span>
+            <span class="test-card-info">${res ? `Natija: ${res.score}/${res.total} to'g'ri` : 'Hali ishlanmagan'}</span>
+            <span class="test-card-action">${res ? 'Qayta ishlash' : 'Boshlash'} <i class="fa-solid fa-arrow-right"></i></span>
+        </button>`;
+    }).join('')}</div>`;
+}
+
+window.closeTest = function() {
+    const started = Object.keys(state.userMcqAnswers).length > 0 ||
+        [...questionsWrapper.querySelectorAll('input, select')].some(el => el.value);
+    if (state.testMode === 'exam' && !state.examFinished && started &&
+        !confirm("Test hali yakunlanmadi. Chiqsangiz javoblar o'chadi va natija saqlanmaydi. Chiqasizmi?")) {
+        return;
+    }
+    resetOpenTest();
+    renderQuestions();
+    document.querySelector('.main-content').scrollTo({ top: 0 });
+};
+
+function resetOpenTest() {
+    openTest = false;
+    renderedKey = null;
+    state.examFinished = false;
+    state.userMcqAnswers = {};
+    stopTestTimer();
+}
+
 // --- 5. RENDER TEST QUESTIONS ---
+let renderedKey = null;
+let openTest = false; // false: testlar ro'yxati, true: test ochiq
 function renderQuestions() {
     ensureTestGroups();
     const groups = state.testGroups[state.activeSubject] || [];
@@ -875,6 +932,16 @@ function renderQuestions() {
     const list = activeGroup.questions || [];
     state.questions[state.activeSubject] = list;
     state.testIds[state.activeSubject] = activeGroup.test_id;
+
+    if (!openTest) {
+        renderTestList(groups);
+        return;
+    }
+
+    // Shu test allaqachon ekranda bo'lsa qayta chizmaymiz (javoblar o'chib ketmasin)
+    const key = `${state.activeSubject}|${activeGroup.test_id}|${state.testMode}|${groups.length}`;
+    if (key === renderedKey) return;
+    renderedKey = key;
 
     const totalCount = getTotalQuestionCount(list);
     questionCounter.textContent = `${totalCount} ta savol`;
@@ -888,20 +955,10 @@ function renderQuestions() {
     startTestTimer();
     const currentTestId = activeGroup.test_id || state.testIds[state.activeSubject] || 'test_01';
     const groupsHtml = `
-        <div class="test-groups-bar">
-            ${groups.map((grp, i) => {
-                const resKey = `${state.activeSubject}_${grp.test_id}`;
-                const savedRes = state.groupResults[resKey];
-                const scoreBadge = savedRes ? `<span class="group-score-tag">✓ ${savedRes.pct}%</span>` : '';
-                return `
-                <button type="button" class="test-group-btn ${i === gIdx ? 'active' : ''}" onclick="selectTestGroup(${i})">
-                    <span>${grp.label}</span>
-                    <span class="group-id-tag">#${grp.test_id}</span>
-                    ${scoreBadge}
-                </button>
-                `;
-            }).join('')}
-        </div>
+        <button type="button" class="btn-back-tests" onclick="closeTest()">
+            <i class="fa-solid fa-arrow-left"></i> Testlar ro'yxati
+        </button>
+        <h3 class="open-test-title">${activeGroup.label}</h3>
     `;
     let html = groupsHtml + `
         <div class="test-controls-bar">
@@ -1097,7 +1154,9 @@ window.checkMatching = function(qIndex) {
 };
 
 function normalizeAns(s) {
-    return (s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
+    return (s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/,/g, '.')
+        .replace(/π/g, 'pi').replace(/−/g, '-').replace(/\*/g, '')
+        .replace(/√\(?(\d+)\)?/g, 'sqrt($1)');
 }
 
 window.checkOpen = function(qIndex) {
@@ -1199,6 +1258,10 @@ window.finishExam = function() {
         <a href="${tgUrl}" target="_blank" rel="noopener" class="btn-telegram-solutions">
             <i class="fa-brands fa-telegram"></i> Javob va yechimlarni ko'rish
         </a>
+        <div style="margin-top: 0.75rem;">Natijangiz: <strong>${pct}%</strong></div>
+        <button type="button" class="btn-back-tests" style="margin: 0.75rem auto 0;" onclick="closeTest()">
+            <i class="fa-solid fa-arrow-left"></i> Testlar ro'yxatiga qaytish
+        </button>
     `;
 };
 
@@ -1345,7 +1408,7 @@ function openPrintablePdfView() {
 </head>
 <body>
     <h1>MILLIY SERTIFIKAT — ${subjName.toUpperCase()}</h1>
-    <div class="sub">EduPlatform | Jami: ${getTotalQuestionCount(list)} ta savol</div>
+    <div class="sub">Ta'limPlus | Jami: ${getTotalQuestionCount(list)} ta savol</div>
     ${bodyHtml || '<p>Bu fanda hozircha savollar mavjud emas.</p>'}
     <script>window.onload = function() { setTimeout(function(){ window.print(); }, 300); };<\/script>
 </body>
@@ -1410,7 +1473,7 @@ if (btnPublishTest) {
         const title = (document.getElementById('admin-test-title').value || 'Yangi test').trim();
 
         if (!adminCode) {
-            alert("Admin kodini kiriting (standart: talimplus2026)!");
+            alert("Admin kodini kiriting!");
             return;
         }
         if (stagedQuestions.length === 0) {
@@ -1513,7 +1576,7 @@ async function loadRemoteSiteTests() {
                 }
             }
         });
-        if (state.activeTab === 'testlar') {
+        if (state.activeTab === 'testlar' && Object.keys(state.userMcqAnswers).length === 0) {
             renderQuestions();
         }
     } catch (e) {
