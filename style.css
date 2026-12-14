@@ -178,22 +178,6 @@ header {
     color: var(--text-muted);
 }
 
-.btn-admin {
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-md);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: var(--transition-fast);
-}
-
-.btn-admin:hover {
-    background: var(--accent-primary);
-}
-
 /* Main Workspace Layout */
 .workspace {
     display: flex;
@@ -886,16 +870,6 @@ header {
     box-shadow: 0 12px 24px -4px rgba(34, 158, 217, 0.6);
 }
 
-.admin-select {
-    width: 100%;
-    padding: 0.85rem;
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    color: white;
-    outline: none;
-}
-
 /* --- Test Groups Bar (1-test, 2-test, ...) --- */
 .test-groups-bar {
     display: flex;
@@ -986,3 +960,7 @@ header {
 .btn-back-tests { display: flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); color: var(--text-main); font-weight: 600; cursor: pointer; }
 .btn-back-tests:hover { border-color: var(--accent-primary); }
 .open-test-title { margin: 1rem 0 0.75rem; }
+
+/* --- Rasmli savollar (Telegram bot orqali qo'shilgan) --- */
+.question-image { margin: 0.75rem 0 1.25rem; text-align: center; }
+.question-image img { max-width: 100%; height: auto; border-radius: var(--radius-md); background: #fff; border: 1px solid var(--border-color); }
