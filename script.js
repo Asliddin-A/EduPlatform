@@ -977,6 +977,13 @@ function renderQuestions() {
         </div>
     `;
 
+    const pages = activeGroup.pages || [];
+    if (pages.length) {
+        html += `<div class="test-pages">${pages.map((src, i) =>
+            `<img src="${src}" alt="${i + 1}-sahifa" loading="lazy">`).join('')}</div>
+            <div class="test-section-banner"><h3>Javoblar varaqasi</h3><span>Yuqoridagi savollarga javobni tanlang</span></div>`;
+    }
+
     let addedMcqBanner = false;
     let addedMatchBanner = false;
     let addedOpenBanner = false;
@@ -984,7 +991,7 @@ function renderQuestions() {
     list.forEach((q, qIndex) => {
         const qType = q.type || 'mcq';
 
-        if (state.activeSubject === 'matematika') {
+        if (state.activeSubject === 'matematika' && !pages.length) {
             if (qType === 'mcq' && !addedMcqBanner) {
                 html += `<div class="test-section-banner"><h3>1–32-topshiriqlar: Test savollari (A–D)</h3><span>Har bir savolda bitta to'g'ri javobni tanlang</span></div>`;
                 addedMcqBanner = true;
@@ -1008,7 +1015,7 @@ function renderQuestions() {
                 ? `<div class="question-image"><img src="${q.image}" alt="${qIndex + 1}-savol" loading="lazy"></div>`
                 : '';
             html += `
-                <div class="question-box" id="qbox-${qIndex}">
+                <div class="question-box${pages.length && !q.question && !q.image ? ' compact' : ''}" id="qbox-${qIndex}">
                     <div class="question-header-row">
                         <div class="question-title">${qIndex + 1}.${q.question ? ' ' + q.question : ''}</div>
                         ${catBadge}
@@ -1409,10 +1416,12 @@ async function loadRemoteSiteTests() {
             const questions = t.questions.map(q => (
                 q.image_id ? { ...q, image: `${base}/api/img/${encodeURIComponent(q.image_id)}` } : q
             ));
+            const pages = (t.pages || []).map(id => `${base}/api/img/${encodeURIComponent(id)}`);
             state.testGroups[t.subject].push({
                 label: t.title || `${state.testGroups[t.subject].length + 1}-test`,
                 test_id: t.test_id,
-                questions
+                questions,
+                pages
             });
         });
         if (state.activeTab === 'testlar' && Object.keys(state.userMcqAnswers).length === 0) {
