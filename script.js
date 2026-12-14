@@ -711,10 +711,6 @@ const viewPanels = document.querySelectorAll('.view-panel');
 const questionsWrapper = document.getElementById('questions-wrapper');
 const questionCounter = document.getElementById('question-counter');
 
-const adminModal = document.getElementById('admin-modal');
-const openAdminBtn = document.getElementById('open-admin-btn');
-const closeModalBtn = document.getElementById('close-modal-btn');
-const addQuestionForm = document.getElementById('add-question-form');
 
 // --- 1. LOGIN & CURTAIN OPEN ANIMATION ---
 loginForm.addEventListener('submit', (e) => {
@@ -1008,12 +1004,16 @@ function renderQuestions() {
             : '';
 
         if (qType === 'mcq') {
+            const imgBlock = q.image
+                ? `<div class="question-image"><img src="${q.image}" alt="${qIndex + 1}-savol" loading="lazy"></div>`
+                : '';
             html += `
                 <div class="question-box" id="qbox-${qIndex}">
                     <div class="question-header-row">
-                        <div class="question-title">${qIndex + 1}. ${q.question}</div>
+                        <div class="question-title">${qIndex + 1}.${q.question ? ' ' + q.question : ''}</div>
                         ${catBadge}
                     </div>
+                    ${imgBlock}
                     ${svgBlock}
                     <div class="options-list">
                         ${q.options.map((opt, optIndex) => `
@@ -1266,44 +1266,6 @@ window.finishExam = function() {
     `;
 };
 
-// --- 7. ADMIN MODAL & ADDING QUESTIONS ---
-if (openAdminBtn && adminModal) {
-    openAdminBtn.addEventListener('click', () => adminModal.classList.add('active'));
-}
-if (closeModalBtn && adminModal) {
-    closeModalBtn.addEventListener('click', () => adminModal.classList.remove('active'));
-}
-if (addQuestionForm) addQuestionForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const subj = document.getElementById('modal-subject-select').value;
-    const qText = document.getElementById('modal-q-text').value;
-    const optA = document.getElementById('modal-opt-a').value;
-    const optB = document.getElementById('modal-opt-b').value;
-    const optC = document.getElementById('modal-opt-c').value;
-    const correctIdx = parseInt(document.getElementById('modal-correct-idx').value);
-
-    const newQuestion = {
-        type: 'mcq',
-        question: qText,
-        options: [optA, optB, optC],
-        correct: correctIdx,
-        solution: "Ushbu savol foydalanuvchi tomonidan qo'shilgan."
-    };
-
-    if (!state.questions[subj]) {
-        state.questions[subj] = [];
-    }
-    state.questions[subj].push(newQuestion);
-
-    addQuestionForm.reset();
-    adminModal.classList.remove('active');
-
-    if (subj === state.activeSubject && state.activeTab === 'testlar') {
-        renderQuestions();
-    }
-    alert("Savol muvaffaqiyatli qo'shildi!");
-});
-
 // --- 8. EXAM FORMAT CARD: ONLINE TEST OR PDF CHOICE ---
 const examFormatCard = document.getElementById('exam-format-card');
 const formatChoiceModal = document.getElementById('format-choice-modal');
@@ -1420,195 +1382,45 @@ function openPrintablePdfView() {
 // Initialize view
 updateSubjectView();
 
-// --- 9. SITE ADMIN PANEL (Saytda test joylash -> Server & Telegram Botga raqam yuborish) ---
-const openSiteAdminBtn = document.getElementById('open-site-admin-btn');
-const siteAdminModal = document.getElementById('site-admin-modal');
-const closeSiteAdminBtn = document.getElementById('close-site-admin-btn');
-const adminServerUrlInput = document.getElementById('admin-server-url');
-const adminSecretInput = document.getElementById('admin-secret-code');
-const btnStageQuestion = document.getElementById('btn-stage-question');
-const btnPublishTest = document.getElementById('btn-publish-test');
-const stagedCountEl = document.getElementById('staged-count');
-const stagedPreviewEl = document.getElementById('staged-questions-preview');
-const adminPublishStatus = document.getElementById('admin-publish-status');
+// --- 9. TESTLARNI SERVERDAN OLISH ---
+// Testlarni sayt orqali emas, Telegram bot (Ta'limPlus Test boti) orqali qo'shasiz.
+// Sayt ularni bot serveridan o'zi oladi. Bot serveri (Render) manzili faqat shu yerda:
+const API_URL = 'https://devlab-bot.onrender.com';
 
-let stagedQuestions = [];
-
-if (adminServerUrlInput) {
-    const savedUrl = localStorage.getItem('talimplus_server_url') || '';
-    if (savedUrl) adminServerUrlInput.value = savedUrl;
-}
-
-// Admin tugmasi oddiy foydalanuvchilarga ko'rinmaydi: sayt manzili oxiriga #admin yozilsa chiqadi
-function toggleSiteAdminButton() {
-    if (openSiteAdminBtn) openSiteAdminBtn.style.display = location.hash === '#admin' ? '' : 'none';
-}
-window.addEventListener('hashchange', toggleSiteAdminButton);
-toggleSiteAdminButton();
-
-if (openSiteAdminBtn && siteAdminModal) {
-    openSiteAdminBtn.addEventListener('click', () => siteAdminModal.classList.add('active'));
-}
-if (closeSiteAdminBtn && siteAdminModal) {
-    closeSiteAdminBtn.addEventListener('click', () => siteAdminModal.classList.remove('active'));
-}
-
-if (btnStageQuestion) {
-    btnStageQuestion.addEventListener('click', () => {
-        const qText = document.getElementById('admin-q-text').value.trim();
-        const opts = [0, 1, 2, 3].map(i => document.getElementById(`admin-opt-${i}`).value.trim());
-        const correct = parseInt(document.getElementById('admin-correct-opt').value, 10);
-
-        if (!qText || opts.some(o => !o)) {
-            alert("Savol matni va barcha 4 ta variantni to'ldiring!");
-            return;
-        }
-
-        stagedQuestions.push({ type: 'mcq', question: qText, options: opts, correct });
-        stagedCountEl.textContent = stagedQuestions.length;
-        stagedPreviewEl.innerHTML = stagedQuestions.map((q, i) => `<div>${i + 1}. ${q.question}</div>`).join('');
-
-        document.getElementById('admin-q-text').value = '';
-        [0, 1, 2, 3].forEach(i => document.getElementById(`admin-opt-${i}`).value = '');
-    });
-}
-
-if (btnPublishTest) {
-    btnPublishTest.addEventListener('click', async () => {
-        const serverUrl = (adminServerUrlInput.value || '').trim().replace(/\/+$/, '');
-        const adminCode = (adminSecretInput.value || '').trim();
-        const subject = document.getElementById('admin-test-subject').value;
-        const title = (document.getElementById('admin-test-title').value || 'Yangi test').trim();
-
-        if (!adminCode) {
-            alert("Admin kodini kiriting!");
-            return;
-        }
-        if (stagedQuestions.length === 0) {
-            alert("Avval kamida 1 ta savolni ro'yxatga qo'shing!");
-            return;
-        }
-
-        if (!serverUrl) {
-            if (adminCode !== 'talimplus2026') {
-                adminPublishStatus.innerHTML = '<div class="feedback-badge err">Admin kodi noto\'g\'ri!</div>';
-                return;
-            }
-            ensureTestGroups();
-            const nextNum = state.testGroups[subject].length + 1;
-            const localId = `T${Math.floor(100000 + Math.random() * 900000)}`;
-            const localEntry = { test_id: localId, subject, title, questions: [...stagedQuestions] };
-            const savedLocal = JSON.parse(localStorage.getItem('talimplus_local_tests') || '[]');
-            savedLocal.push(localEntry);
-            localStorage.setItem('talimplus_local_tests', JSON.stringify(savedLocal));
-
-            state.testGroups[subject].push({
-                label: `${nextNum}-test`,
-                test_id: localId,
-                questions: localEntry.questions
-            });
-            state.activeGroupIndex[subject] = state.testGroups[subject].length - 1;
-            stagedQuestions = [];
-            stagedCountEl.textContent = '0';
-            stagedPreviewEl.innerHTML = '';
-            adminPublishStatus.innerHTML = `<div class="feedback-badge ok">✅ Saytga ${nextNum}-test sifatida qo'shildi! Raqami: <strong>#${localId}</strong></div>`;
-            if (state.activeSubject === subject && state.activeTab === 'testlar') {
-                renderQuestions();
-            }
-            return;
-        }
-
-        localStorage.setItem('talimplus_server_url', serverUrl);
-        adminPublishStatus.innerHTML = '<span style="color: #38bdf8;">Yuborilmoqda...</span>';
-
-        try {
-            const res = await fetch(`${serverUrl}/api/tests`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    admin_code: adminCode,
-                    subject,
-                    title,
-                    questions: stagedQuestions
-                })
-            });
-            const data = await res.json();
-            if (!res.ok || !data.ok) {
-                adminPublishStatus.innerHTML = `<div class="feedback-badge err">Xato: ${data.error || 'Server rad etdi'}</div>`;
-                return;
-            }
-
-            const created = data.test;
-            ensureTestGroups();
-            const nextNum = state.testGroups[subject].length + 1;
-            state.testGroups[subject].push({
-                label: `${nextNum}-test`,
-                test_id: created.test_id,
-                questions: created.questions
-            });
-            state.activeGroupIndex[subject] = state.testGroups[subject].length - 1;
-
-            stagedQuestions = [];
-            stagedCountEl.textContent = '0';
-            stagedPreviewEl.innerHTML = '';
-
-            adminPublishStatus.innerHTML = `<div class="feedback-badge ok">✅ Joylandi! Test raqami: <strong>#${created.test_id}</strong> — Telegram botingizga xabar yuborildi.</div>`;
-            if (state.activeSubject === subject && state.activeTab === 'testlar') {
-                renderQuestions();
-            }
-        } catch (err) {
-            adminPublishStatus.innerHTML = `<div class="feedback-badge err">Serverga ulanib bo'lmadi. Render URL ni tekshiring.</div>`;
-        }
-    });
+function apiBase() {
+    const fromCode = API_URL.includes('SIZNING-BOT') ? '' : API_URL;
+    const saved = (localStorage.getItem('talimplus_server_url') || '').trim();
+    return (fromCode || saved).replace(/\/+$/, '');
 }
 
 async function loadRemoteSiteTests() {
-    const serverUrl = (localStorage.getItem('talimplus_server_url') || '').trim().replace(/\/+$/, '');
-    if (!serverUrl) return;
+    const base = apiBase();
+    if (!base) return;
     try {
-        const res = await fetch(`${serverUrl}/api/tests`);
+        const res = await fetch(`${base}/api/tests`);
         if (!res.ok) return;
         const data = await res.json();
         const tests = data.tests || [];
         ensureTestGroups();
         tests.forEach(t => {
-            if (t.subject && Array.isArray(t.questions) && t.questions.length > 0) {
-                const exists = state.testGroups[t.subject].some(g => g.test_id === t.test_id);
-                if (!exists) {
-                    const nextNum = state.testGroups[t.subject].length + 1;
-                    state.testGroups[t.subject].push({
-                        label: `${nextNum}-test`,
-                        test_id: t.test_id,
-                        questions: t.questions
-                    });
-                }
-            }
+            if (!t.subject || !Array.isArray(t.questions) || t.questions.length === 0) return;
+            if (!state.testGroups[t.subject]) return;
+            if (state.testGroups[t.subject].some(g => g.test_id === t.test_id)) return;
+            const questions = t.questions.map(q => (
+                q.image_id ? { ...q, image: `${base}/api/img/${encodeURIComponent(q.image_id)}` } : q
+            ));
+            state.testGroups[t.subject].push({
+                label: t.title || `${state.testGroups[t.subject].length + 1}-test`,
+                test_id: t.test_id,
+                questions
+            });
         });
         if (state.activeTab === 'testlar' && Object.keys(state.userMcqAnswers).length === 0) {
             renderQuestions();
         }
     } catch (e) {
-        // Server offline bo'lsa standart testlar ishlayveradi
+        // Server o'chiq bo'lsa, tayyor testlar ishlayveradi
     }
 }
 
-
-function loadLocalSiteTests() {
-    ensureTestGroups();
-    const localTests = JSON.parse(localStorage.getItem('talimplus_local_tests') || '[]');
-    localTests.forEach(t => {
-        if (t.subject && Array.isArray(t.questions) && t.questions.length > 0) {
-            const exists = state.testGroups[t.subject].some(g => g.test_id === t.test_id);
-            if (!exists) {
-                const nextNum = state.testGroups[t.subject].length + 1;
-                state.testGroups[t.subject].push({
-                    label: `${nextNum}-test`,
-                    test_id: t.test_id,
-                    questions: t.questions
-                });
-            }
-        }
-    });
-}
-loadLocalSiteTests();
 loadRemoteSiteTests();
